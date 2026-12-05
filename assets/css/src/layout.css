@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Layout
+   .sage-band gives a section its vertical rhythm.
+   ========================================================================== */
+
+.xo-section.sage-band {
+	padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.xo-section.sage-band--tight {
+	padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.sage-band .wp-block-columns {
+	gap: clamp(1.5rem, 4vw, 4rem);
+	margin-bottom: 0;
+}
+
+.sage-band .wp-block-columns.is-vertically-aligned-center,
+.sage-band .wp-block-column.is-vertically-aligned-center {
+	align-items: center;
+}
+
+/* Text inside dark preset sections. */
+.xo-section--bg-sage h1,
+.xo-section--bg-sage h2,
+.xo-section--bg-sage h3 {
+	color: #ffffff;
+}
+
+.xo-section--bg-sage a:not(.xo-button) {
+	color: var(--sage-tan);
+}

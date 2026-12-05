@@ -1,0 +1,175 @@
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Eyebrow: a short label above a heading. */
+.sage-eyebrow {
+	margin-bottom: 0.75rem;
+	color: var(--sage-tan-700);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.xo-section--bg-sage .sage-eyebrow {
+	color: var(--sage-tan);
+}
+
+.sage-lead {
+	font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+	line-height: 1.65;
+}
+
+/* Photos */
+.sage-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--sage-radius);
+	object-fit: cover;
+}
+
+.sage-photo--portrait img {
+	aspect-ratio: 4 / 5;
+}
+
+.sage-photo--square img {
+	aspect-ratio: 1 / 1;
+}
+
+.sage-photo--wide img {
+	aspect-ratio: 16 / 9;
+}
+
+/* Button rows */
+.sage-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.sage-actions > * {
+	margin: 0;
+}
+
+.xo-button.sage-button--ghost {
+	background: transparent;
+	color: var(--sage-green-700);
+	box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.xo-section--bg-sage .xo-button.sage-button--ghost {
+	color: #ffffff;
+}
+
+.xo-section--bg-sage .xo-button:not(.sage-button--ghost) {
+	background: var(--sage-tan);
+	color: var(--sage-ink);
+}
+
+/* Awards strip */
+.sage-awards {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem 2.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: center;
+}
+
+.sage-awards li {
+	font-size: 0.9rem;
+	line-height: 1.4;
+}
+
+.sage-awards strong {
+	display: block;
+	font-family: var(--font-heading);
+	font-size: 1.05rem;
+	color: var(--sage-green-900);
+}
+
+/* Diet chips */
+.sage-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sage-chips li {
+	padding: 0.35rem 0.9rem;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.9rem;
+}
+
+/* Cards */
+.sage-card {
+	height: 100%;
+	padding: clamp(1.25rem, 2.5vw, 2rem);
+	border: 1px solid color-mix(in srgb, var(--sage-green-700), transparent 75%);
+	border-radius: var(--sage-radius);
+	background: var(--color-background, #ffffff);
+}
+
+.xo-section--bg-cream .sage-card,
+.xo-section--bg-leaf .sage-card {
+	background: #ffffff;
+}
+
+.sage-card h3 {
+	margin-top: 0;
+}
+
+.sage-card > :last-child {
+	margin-bottom: 0;
+}
+
+.sage-cards {
+	gap: clamp(1rem, 2vw, 1.5rem) !important;
+}
+
+/* Thin tan rule under a heading */
+.sage-rule {
+	width: 64px;
+	margin: 1rem 0 1.5rem;
+	border: 0;
+	border-top: 3px solid var(--sage-tan);
+}
+
+.has-text-align-center + .sage-rule,
+.sage-rule.aligncenter {
+	margin-inline: auto;
+}
+
+/* Draft notes for the review copy; remove before launch. */
+.sage-draft-note {
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--sage-tan);
+	background: #fff8ec;
+	color: #5a4317;
+	font-size: 0.9rem;
+}
+
+/* Contact details */
+.sage-contact-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sage-contact-list li {
+	margin-bottom: 1rem;
+}
+
+.sage-contact-list strong {
+	display: block;
+	color: var(--sage-green-900);
+}

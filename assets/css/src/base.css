@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Base element overrides
+   ========================================================================== */
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+}
+
+h1 {
+	font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+h2 {
+	font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+h3 {
+	font-size: clamp(1.2rem, 1.8vw, 1.4rem);
+}

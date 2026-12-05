@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Catering inquiry form (includes/catering-form.php)
+   Builds on the shared .xo-form styles from XO Forms.
+   ========================================================================== */
+
+.sage-catering-form .sage-form__section {
+	margin: 0 0 2rem;
+	padding: 0;
+	border: 0;
+}
+
+.sage-catering-form legend {
+	margin-bottom: 1rem;
+	padding: 0;
+	font-family: var(--font-heading);
+	font-size: 1.35rem;
+	font-weight: 600;
+	color: var(--sage-green-900);
+}
+
+.sage-form__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 0 1.25rem;
+}
+
+.sage-catering-form .xo-form__control {
+	width: 100%;
+}
+
+.sage-form__choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 0.5rem 1rem;
+	margin: 0.5rem 0;
+}
+
+.sage-form__choice {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--color-border, #dddddd);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.sage-form__choice:has(input:checked) {
+	border-color: var(--sage-green-700);
+	background: var(--sage-leaf-100);
+}
+
+.sage-form__choice input {
+	margin: 0;
+	accent-color: var(--sage-green-700);
+}
+
+.sage-catering-form .xo-form__submit {
+	min-width: 12rem;
+}

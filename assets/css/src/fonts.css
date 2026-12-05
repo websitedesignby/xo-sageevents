@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Fonts
+   System stacks for the MVP. A self-hosted display serif can replace
+   --font-heading later without touching component rules.
+   ========================================================================== */
+
+:root {
+	--font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}

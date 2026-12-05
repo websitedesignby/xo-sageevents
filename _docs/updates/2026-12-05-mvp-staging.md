@@ -1,0 +1,57 @@
+# Sage Events MVP staging build
+
+Date: 2026-12-05
+Brief: XO AI Studio session `5cabcb48-e68c-48f0-9454-ceb552bd8f92`, "Sage Events Development".
+Plan: Claude Doc "Sage Events — Platform Evaluation and Content Strategy".
+
+## Decisions this build follows
+
+- Sage Events no longer offers meal delivery. The site is catering only.
+- Pages: Home, Catering, About, Contact. Meal Delivery is dropped from the quoted five.
+- The live site's catering inquiry form is kept, field for field, rebuilt on XO Forms.
+- The Chowgirls product names ("Cordial", "By the Box") are not used.
+
+## What was added to `xo-sageevents`
+
+| Path | Purpose |
+| --- | --- |
+| `functions.php` | Enqueues `assets/css/main.css` after `xo-dna-main`; editor style; `theme` pattern category; section presets `sage`, `cream`, `leaf`; `xo_sageevents_image()`; loads the form. |
+| `includes/catering-form.php` | XO Forms schema `catering` (20 fields from the live form) and the `[sage_catering_form]` shortcode. Assets load only on pages with the shortcode. |
+| `assets/js/catering-form.js` | Joins the service-style checkboxes into the hidden `service_style` field (the validator takes no arrays) and keeps that group required. |
+| `assets/css/src/*` → `assets/css/main.css` | Brand tokens from the logo greens and tan, serif headings, section rhythm (`.sage-band`), photo, card, awards, chips and form styles. Build: `npx gulp build`. |
+| `assets/images/*.webp` | Six existing photos, resized, used by the patterns until real photos go in the Media Library. |
+| `patterns/page-*.php` | Full-page patterns: Home, Catering, About, Contact (Theme category). |
+| `_utilities/seed-mvp.php` | Builds the pages from the patterns, sets the front page, drafts the placeholder pages, sets the menu and creates the XO Form. |
+| `package.json`, `gulpfile.js`, `.gitignore` | Copied from `xo-dna-child`. |
+
+## Set up the staging site
+
+From `~/Sites/sageevents/home/dev`:
+
+```bash
+wp eval-file wp-content/themes/xo-sageevents/_utilities/seed-mvp.php dry-run
+wp eval-file wp-content/themes/xo-sageevents/_utilities/seed-mvp.php
+```
+
+The script matches pages by slug and updates them (each earlier version stays in
+revisions). It moves Classic, Cordial, By the Box, December Holiday,
+Thanksgiving, Experience, Gluten Free / Dairy Free, Paleo and Medically
+Restrictive to Draft. Nothing is deleted. It updates the most recent
+`wp_navigation` menu (or creates "Main") with Catering, About and Contact, and
+creates the XO Form "Catering Inquiry" (key `catering`) delivering to the site
+admin email, unless a `catering` form already exists.
+
+## Form field changes from the live form
+
+- "Is there anything else…" is optional (it was required).
+- Bar options add "No bar needed".
+- "Have you worked with a caterer…" offers Yes / No (the live options were not visible).
+
+## Before launch
+
+- Set the form recipient (Amber's address) and decide on Turnstile.
+- Replace the `.sage-draft-note` review notes with final copy.
+- Move photos into the Media Library and swap them into the pages.
+- Run a search-replace for the dev host on migration: button URLs are stored absolute.
+- Set Branding (logo, colors) in XO DNA so admin values match the CSS defaults; decide whether Sage keeps the dark-mode toggle.
+- Remove the loose XO Forms checkout in the `wp-content/plugins` root.
