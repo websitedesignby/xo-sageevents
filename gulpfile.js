@@ -4,6 +4,20 @@ const postcssImport = require("postcss-import");
 const autoprefixer = require("autoprefixer");
 const cssnano = require("cssnano");
 const sourcemaps = require("gulp-sourcemaps");
+const { Transform } = require("stream");
+
+// gulp.dest copies the entry file's mtime onto the output, so edits to
+// imported partials would not change main.css's filemtime() cache-buster
+// (same fix as xo-dna/gulpfile.js).
+function touch() {
+	return new Transform({
+		objectMode: true,
+		transform(file, enc, cb) {
+			file.stat.mtime = file.stat.atime = new Date();
+			cb(null, file);
+		},
+	});
+}
 
 const paths = {
 	cssEntry: "assets/css/src/main.css",
@@ -22,6 +36,7 @@ function cssDevelopment() {
 			])
 		)
 		.pipe(sourcemaps.write("."))
+		.pipe(touch())
 		.pipe(gulp.dest(paths.cssDest));
 }
 
@@ -37,6 +52,7 @@ function cssProduction() {
 				}),
 			])
 		)
+		.pipe(touch())
 		.pipe(gulp.dest(paths.cssDest));
 }
 

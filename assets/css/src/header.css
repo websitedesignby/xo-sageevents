@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Header and mobile menu: Sage colors on the xo-dna defaults.
+   Structure and behavior (sticky state, mobile row, overlay) come from
+   xo-dna; only tokens and brand touches live here.
+   ========================================================================== */
+
+:root {
+	--xo-header-stuck-background: var(--sage-cream);
+	--xo-header-stuck-shadow: 0 1px 0 rgb(52 64 26 / 10%), 0 8px 20px rgb(52 64 26 / 8%);
+
+	--xo-mobile-menu-background: var(--sage-green-900);
+	--xo-mobile-menu-color: #f6f3ea;
+	--xo-mobile-menu-submenu-color: rgb(246 243 234 / 85%);
+	--xo-mobile-logo-height: 3.25rem;
+}
+
+/* Desktop navigation: heading face, brand hover. */
+@media (min-width: 1024px) {
+	nav.xo-site-header__navigation .wp-block-navigation-item__content.wp-block-navigation-item__content {
+		font-size: 1.05rem;
+		text-decoration: none;
+		text-underline-offset: 0.35em;
+		text-decoration-thickness: 2px;
+	}
+
+	nav.xo-site-header__navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:hover,
+	nav.xo-site-header__navigation .wp-block-navigation-item__content.wp-block-navigation-item__content:focus-visible {
+		color: var(--sage-green-700);
+		text-decoration: underline;
+	}
+}
+
+#xo-mobile-menu .wp-block-navigation-item__content {
+	font-family: var(--font-heading);
+}
+
+/* --------------------------------------------------------------------------
+   Header actions: Catering Inquiries + Contact.
+   Desktop: upper right, after the navigation. Mobile: pinned to the
+   bottom of the menu overlay (the panel is a flex column and the
+   navigation area grows to fill it).
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+	.xo-site-header__desktop .xo-site-header__utility {
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 0.5rem 1.25rem;
+	}
+}
+
+.sage-header-actions {
+	gap: 0.5rem;
+}
+
+.sage-header-actions .xo-button {
+	padding: 0.6rem 1.1rem;
+	font-size: 0.95rem;
+	white-space: nowrap;
+}
+
+.sage-mobile-actions {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+	border-top: 1px solid var(--xo-mobile-menu-divider);
+}
+
+.sage-mobile-actions > * {
+	margin: 0;
+}
+
+.sage-mobile-actions .xo-button {
+	display: block;
+	width: 100%;
+	text-align: center;
+	background: var(--sage-tan);
+	color: var(--sage-ink);
+}
+
+/* Anchored jumps land below the sticky header. */
+#catering-inquiry {
+	scroll-margin-top: 7rem;
+}

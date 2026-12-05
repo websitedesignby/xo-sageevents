@@ -133,7 +133,13 @@
 }
 
 .sage-cards {
-	gap: clamp(1rem, 2vw, 1.5rem) !important;
+	--sage-card-gap: clamp(1rem, 2vw, 1.5rem);
+	gap: var(--sage-card-gap) !important;
+}
+
+/* A second row of cards keeps the same spacing as the gap between columns. */
+.sage-band .wp-block-columns + .wp-block-columns.sage-cards {
+	margin-top: var(--sage-card-gap);
 }
 
 /* Thin tan rule under a heading */
@@ -172,4 +178,61 @@
 .sage-contact-list strong {
 	display: block;
 	color: var(--sage-green-900);
+}
+
+/* Subhead directly under a section heading (e.g. "Cordial" / Bar Catering). */
+h2 + .subhead,
+.subhead {
+	margin-top: -0.5rem;
+	margin-bottom: 1.25rem;
+	color: var(--sage-tan-700);
+	font-size: 0.85rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.xo-section--bg-sage .subhead {
+	color: var(--sage-tan);
+}
+
+/* Jump links to the sections of a long page (Menus, Meal Plans, Experiences). */
+.sage-jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sage-jump a {
+	display: inline-block;
+	padding: 0.45rem 1rem;
+	border: 1px solid color-mix(in srgb, var(--sage-green-700), transparent 55%);
+	border-radius: 999px;
+	color: var(--sage-green-900);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.sage-jump a:hover,
+.sage-jump a:focus-visible {
+	background: var(--sage-green-700);
+	border-color: var(--sage-green-700);
+	color: #ffffff;
+}
+
+/* Anchored sections land below the sticky header. */
+.xo-section[id] {
+	scroll-margin-top: 6rem;
+}
+
+.sage-card ul {
+	margin: 0;
+	padding-inline-start: 1.1rem;
+}
+
+.sage-card li + li {
+	margin-top: 0.4rem;
 }

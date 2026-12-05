@@ -1,18 +1,19 @@
 <?php
 /**
- * Title: Sage — Contact page
- * Slug: xo-sageevents/page-contact
- * Description: Contact page with the catering inquiry form and contact details.
+ * Title: Sage — Catering inquiry page
+ * Slug: xo-sageevents/page-catering-inquiry
+ * Description: Catering inquiry page: intro, the catering inquiry form and contact details.
  * Categories: theme
  * Post Types: page
  * Inserter: true
  *
  * @package XO_Sageevents
  */
+
 ?>
 <!-- wp:xo-dna/section {"width":"xl","backgroundPreset":"cream","className":"sage-band sage-band--tight"} -->
 <section class="wp-block-xo-dna-section xo-section alignfull xo-section--bg-cream xo-section--text-auto sage-band sage-band--tight"><div class="xo-container"><div class="xo-container__inner xo-container__inner--xl"><!-- wp:paragraph {"className":"sage-eyebrow"} -->
-<p class="sage-eyebrow">Contact</p>
+<p class="sage-eyebrow">Catering inquiries</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1} -->
@@ -38,26 +39,16 @@
 <h3 class="wp-block-heading">Sage Events</h3>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"sage-contact-list"} -->
-<ul class="wp-block-list sage-contact-list"><!-- wp:list-item -->
-<li><strong>Phone</strong><a href="tel:+12395953453">(239) 595-3453</a></li>
-<!-- /wp:list-item -->
+<!-- wp:xo-dna/physical-address /-->
 
-<!-- wp:list-item -->
-<li><strong>Email</strong><a href="mailto:SageEventsFlorida@gmail.com">SageEventsFlorida@gmail.com</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Kitchen and Supper Club</strong>7785 Davis Blvd, Suite 105<br>Naples, FL 34104</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Service area</strong>Lee and Collier counties</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
+<!-- wp:xo-dna/contact-info /-->
 
 <!-- wp:paragraph -->
-<p>Private dinner parties start at $750.</p>
+<p>Serving Lee and Collier counties. Private dinner parties start at $750.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Not about an event? <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Send us a general message</a>.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>

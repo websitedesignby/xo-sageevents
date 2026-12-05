@@ -10,7 +10,7 @@
  * @package XO_Sageevents
  */
 
-$contact  = esc_url( home_url( '/contact/' ) );
+$contact  = esc_url( home_url( '/catering-inquiry/' ) );
 $catering = esc_url( home_url( '/catering/' ) );
 $about    = esc_url( home_url( '/about/' ) );
 ?>

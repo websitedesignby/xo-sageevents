@@ -179,7 +179,7 @@ function xo_sageevents_render_catering_form(): string {
 
 	ob_start();
 	?>
-	<form class="xo-form sage-catering-form" data-xo-form="catering" novalidate>
+	<form id="catering-inquiry" class="xo-form sage-catering-form" data-xo-form="catering" novalidate>
 		<?php xo_forms_nonce_field(); ?>
 		<input type="hidden" name="xo_form" value="catering">
 

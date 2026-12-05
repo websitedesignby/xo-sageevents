@@ -55,3 +55,18 @@ admin email, unless a `catering` form already exists.
 - Run a search-replace for the dev host on migration: button URLs are stored absolute.
 - Set Branding (logo, colors) in XO DNA so admin values match the CSS defaults; decide whether Sage keeps the dark-mode toggle.
 - Remove the loose XO Forms checkout in the `wp-content/plugins` root.
+
+## Update: separate contact and catering inquiry pages
+
+- `/contact/` is the general contact page: the xo-dna standard "Contact Page" pattern (`xo-dna/contact-form` block: name, email, subject, message; XO Form key `contact`) beside the address, phone, email, hours and map from XO DNA → General. See `xo-dna/_docs/contact-page.md`.
+- `/catering-inquiry/` holds the catering form (`patterns/page-catering-inquiry.php`, formerly `page-contact.php`). Every "Plan an event" / "Start your inquiry" button and the header's Catering Inquiries button point there.
+- Header (`parts/header.html`, `patterns/header.php`): Catering Inquiries and Contact buttons, upper right on desktop, bottom of the mobile menu.
+- The seed script builds both pages, creates both XO Forms, sets the menu to Catering and About, and clears the pattern caches first. Theme version 1.0.2.
+
+## Update: Menus, Meal Plans and Experiences
+
+- New pages built from patterns `page-menus.php`, `page-meal-plans.php`, `page-experiences.php`: a cream intro with jump links, then one anchored XO Section per topic with an H2 (Cordial adds `<p class="subhead">Bar Catering</p>`), copy, a photo or an examples card, and an inquiry button.
+- Anchors: menus `#classic`, `#cordial`, `#by-the-box`, `#thanksgiving`, `#december-holiday`; meal plans `#gluten-free-dairy-free`, `#paleo`, `#medically-restrictive`; experiences `#weddings`, `#funerals`, `#private-dining`, `#intimate-gatherings`.
+- Copy is temporary: structure follows the Chowgirls pages (classic menu by season and course, bar packages with spirit-free drinks, seasonal drop-off boxes, holiday party menus, wedding service styles, celebration-of-life care), written for Sage. Dish examples come from the legacy menu posts in `content/posts` (Paleo and gluten-free weekly menus, HERC café menus, November–December weeks). Review notes mark facts to confirm.
+- Menu: Menus, Meal Plans, Experiences, Catering, About. Theme version 1.0.3.
+- `_utilities/generate-section-pages.py` regenerates the three patterns from structured content (run where Python 3 is available; it writes into `patterns/`).

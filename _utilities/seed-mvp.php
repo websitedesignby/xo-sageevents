@@ -2,10 +2,13 @@
 /**
  * Sage Events MVP staging setup.
  *
- * Builds the four MVP pages (Home, Catering, About, Contact) from the
- * child theme's patterns, sets Home as the front page, moves the earlier
- * placeholder pages to Draft, points the main navigation at the new pages
- * and creates the "catering" XO Form if it does not exist.
+ * Builds the MVP pages (Home, Catering, About, Catering Inquiry from the
+ * child theme's patterns; Contact from the xo-dna standard contact page
+ * pattern; Menus, Meal Plans and Experiences), sets Home as the front page,
+ * moves the earlier placeholder pages to Draft, points the main navigation at
+ * Menus, Meal Plans, Experiences, Catering and About (the
+ * header buttons link to Catering Inquiries and Contact) and creates the
+ * "catering" and "contact" XO Forms if they do not exist.
  *
  * Safe to run again: pages are matched by slug and updated (WordPress keeps
  * a revision of each previous version); nothing is deleted.
@@ -38,13 +41,30 @@ if ( 'xo-sageevents' !== get_stylesheet() ) {
 }
 
 /*
+ * 0. Refresh cached pattern file lists so newly added patterns register.
+ */
+foreach ( array_unique( array( get_stylesheet(), get_template() ) ) as $sage_theme_slug ) {
+	$sage_theme = wp_get_theme( $sage_theme_slug );
+	if ( method_exists( $sage_theme, 'delete_pattern_cache' ) ) {
+		$sage_theme->delete_pattern_cache();
+	}
+}
+if ( function_exists( '_register_theme_block_patterns' ) ) {
+	_register_theme_block_patterns();
+}
+
+/*
  * 1. Pages.
  */
 $sage_pages = array(
-	'home'     => array( 'title' => 'Home', 'pattern' => 'xo-sageevents/page-home', 'template' => '' ),
-	'catering' => array( 'title' => 'Catering', 'pattern' => 'xo-sageevents/page-catering', 'template' => 'page-no-title' ),
-	'about'    => array( 'title' => 'About', 'pattern' => 'xo-sageevents/page-about', 'template' => 'page-no-title' ),
-	'contact'  => array( 'title' => 'Contact', 'pattern' => 'xo-sageevents/page-contact', 'template' => 'page-no-title' ),
+	'home'             => array( 'title' => 'Home', 'pattern' => 'xo-sageevents/page-home', 'template' => '' ),
+	'catering'         => array( 'title' => 'Catering', 'pattern' => 'xo-sageevents/page-catering', 'template' => 'page-no-title' ),
+	'about'            => array( 'title' => 'About', 'pattern' => 'xo-sageevents/page-about', 'template' => 'page-no-title' ),
+	'catering-inquiry' => array( 'title' => 'Catering Inquiries', 'pattern' => 'xo-sageevents/page-catering-inquiry', 'template' => 'page-no-title' ),
+	'menus'            => array( 'title' => 'Menus', 'pattern' => 'xo-sageevents/page-menus', 'template' => 'page-no-title' ),
+	'meal-plans'       => array( 'title' => 'Meal Plans', 'pattern' => 'xo-sageevents/page-meal-plans', 'template' => 'page-no-title' ),
+	'experiences'      => array( 'title' => 'Experiences', 'pattern' => 'xo-sageevents/page-experiences', 'template' => 'page-no-title' ),
+	'contact'          => array( 'title' => 'Contact', 'pattern' => 'xo-dna/page-contact', 'template' => '' ),
 );
 
 $sage_ids = array();
@@ -128,12 +148,12 @@ foreach ( $sage_retire as $slug ) {
 }
 
 /*
- * 4. Navigation: Catering, About, Contact.
+ * 4. Navigation: Menus, Meal Plans, Experiences, Catering, About.
  *    Updates the most recent published menu (its previous version stays in
  *    revisions) or creates one.
  */
 $sage_nav_items = '';
-foreach ( array( 'catering' => 'Catering', 'about' => 'About', 'contact' => 'Contact' ) as $slug => $label ) {
+foreach ( array( 'menus' => 'Menus', 'meal-plans' => 'Meal Plans', 'experiences' => 'Experiences', 'catering' => 'Catering', 'about' => 'About' ) as $slug => $label ) {
 	$id = isset( $sage_ids[ $slug ] ) ? (int) $sage_ids[ $slug ] : 0;
 	if ( ! $id ) {
 		continue;
@@ -180,59 +200,80 @@ if ( '' !== $sage_nav_items || $sage_dry ) {
 }
 
 /*
- * 5. XO Form "catering" (created once; existing settings are left alone).
+ * 5. XO Forms "catering" and "contact" (created once; existing settings are
+ *    left alone). Both deliver to the site admin email until changed.
  */
+$sage_forms = array(
+	'catering' => array(
+		'title'   => 'Catering Inquiry',
+		'success' => 'Thank you! We have your inquiry and will reply within 1–3 business days to set up a free 20-minute phone consultation.',
+		'subject' => 'Sage Events - Catering Inquiry [{entry_number}]',
+	),
+	'contact'  => array(
+		'title'   => 'Contact',
+		'success' => 'Thank you! Your message has been sent. We will get back to you soon.',
+		'subject' => 'Sage Events - Contact: {subject} [{entry_number}]',
+	),
+);
+
 if ( post_type_exists( 'xo_form' ) ) {
-	$forms = get_posts(
-		array(
-			'post_type'      => 'xo_form',
-			'post_status'    => 'any',
-			'posts_per_page' => 1,
-			'meta_key'       => '_xo_form_key', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'     => 'catering', // phpcs:ignore WordPress.DB.SlowDBQuery
-		)
-	);
+	$recipient = get_option( 'admin_email' );
+	$host      = wp_parse_url( home_url(), PHP_URL_HOST );
 
-	if ( $forms ) {
-		$sage_log( 'XO Form "catering" exists (ID ' . $forms[0]->ID . '); left unchanged.' );
-	} else {
-		$recipient = get_option( 'admin_email' );
-		$host      = wp_parse_url( home_url(), PHP_URL_HOST );
-		$sage_log( "Create XO Form \"Catering Inquiry\" (key catering), delivering to {$recipient}." );
+	foreach ( $sage_forms as $key => $form ) {
+		$existing = get_posts(
+			array(
+				'post_type'      => 'xo_form',
+				'post_status'    => 'any',
+				'posts_per_page' => 1,
+				'meta_key'       => '_xo_form_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
 
-		if ( ! $sage_dry ) {
-			$form_id = wp_insert_post(
-				array(
-					'post_type'   => 'xo_form',
-					'post_status' => 'publish',
-					'post_title'  => 'Catering Inquiry',
-				),
-				true
-			);
-
-			if ( ! is_wp_error( $form_id ) ) {
-				update_post_meta( $form_id, '_xo_form_key', 'catering' );
-				update_post_meta( $form_id, '_xo_form_success_message', 'Thank you! We have your inquiry and will reply within 1–3 business days to set up a free 20-minute phone consultation.' );
-				update_post_meta(
-					$form_id,
-					'_xo_form_delivery',
-					array(
-						'from_name'  => 'Sage Events Website',
-						'from_email' => 'no-reply@' . $host,
-						'reply_to'   => '{email}',
-						'recipient'  => $recipient,
-						'cc'         => '',
-						'subject'    => 'Sage Events - Catering Inquiry [{entry_number}]',
-						'body'       => '{entry_table}',
-					)
-				);
-			} else {
-				$sage_log( 'Error creating the XO Form: ' . $form_id->get_error_message() );
-			}
+		if ( $existing ) {
+			$sage_log( "XO Form \"{$key}\" exists (ID {$existing[0]->ID}); left unchanged." );
+			continue;
 		}
+
+		$sage_log( "Create XO Form \"{$form['title']}\" (key {$key}), delivering to {$recipient}." );
+
+		if ( $sage_dry ) {
+			continue;
+		}
+
+		$form_id = wp_insert_post(
+			array(
+				'post_type'   => 'xo_form',
+				'post_status' => 'publish',
+				'post_title'  => $form['title'],
+			),
+			true
+		);
+
+		if ( is_wp_error( $form_id ) ) {
+			$sage_log( "Error creating the {$key} XO Form: " . $form_id->get_error_message() );
+			continue;
+		}
+
+		update_post_meta( $form_id, '_xo_form_key', $key );
+		update_post_meta( $form_id, '_xo_form_success_message', $form['success'] );
+		update_post_meta(
+			$form_id,
+			'_xo_form_delivery',
+			array(
+				'from_name'  => 'Sage Events Website',
+				'from_email' => 'no-reply@' . $host,
+				'reply_to'   => '{email}',
+				'recipient'  => $recipient,
+				'cc'         => '',
+				'subject'    => $form['subject'],
+				'body'       => '{entry_table}',
+			)
+		);
 	}
 } else {
-	$sage_log( 'XO Forms is not active; skipped the form.' );
+	$sage_log( 'XO Forms is not active; skipped the forms.' );
 }
 
 $sage_log( 'Done. Visit ' . home_url( '/' ) );

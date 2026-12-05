@@ -10,7 +10,7 @@
  * @package XO_Sageevents
  */
 
-$contact = esc_url( home_url( '/contact/' ) );
+$contact = esc_url( home_url( '/catering-inquiry/' ) );
 ?>
 <!-- wp:xo-dna/section {"width":"xl","backgroundPreset":"cream","className":"sage-band"} -->
 <section class="wp-block-xo-dna-section xo-section alignfull xo-section--bg-cream xo-section--text-auto sage-band"><div class="xo-container"><div class="xo-container__inner xo-container__inner--xl"><!-- wp:columns {"verticalAlignment":"center"} -->
