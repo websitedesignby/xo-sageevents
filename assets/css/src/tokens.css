@@ -6,7 +6,7 @@
 
 :root {
 	--sage-green-900: #34401a;
-	--sage-green-700: #5c701d;
+	--sage-green-700: #677E20;
 	--sage-green-500: #8da73c;
 	--sage-leaf-100: #eef3e2;
 	--sage-cream: #fbf8f1;
@@ -14,18 +14,7 @@
 	--sage-tan-700: #9a6b2a;
 	--sage-ink: #262620;
 	--sage-radius: 12px;
-
-	--xo-brand-primary: var(--sage-green-700);
-	--xo-brand-secondary: var(--sage-green-900);
-	--xo-brand-accent: var(--sage-tan);
-
-	/* Defaults for Layout Colors that have not been saved in the admin. */
-	--xo-light-button-background: var(--sage-green-700);
-	--xo-light-button-text: #ffffff;
-	--xo-light-link: #4c5e17;
-	--xo-light-heading: var(--sage-green-900);
-	--xo-light-text: var(--sage-ink);
-
+    --radius: 16px;
 	/* Section color presets registered in functions.php. */
 	--xo-section-sage-background: var(--sage-green-900);
 	--xo-section-sage-text: #f6f3ea;
@@ -33,4 +22,19 @@
 	--xo-section-cream-text: var(--sage-ink);
 	--xo-section-leaf-background: var(--sage-leaf-100);
 	--xo-section-leaf-text: var(--sage-ink);
+}
+
+/* Defaults for brand and Layout Colors that have not been saved in the
+   admin. :where() gives them zero specificity: this stylesheet loads after
+   the xo-dna inline color CSS (also :root), so a plain :root here would
+   override saved Appearance colors instead of yielding to them. */
+:where(:root) {
+	--xo-brand-primary: var(--sage-green-700);
+	--xo-brand-secondary: var(--sage-green-900);
+	--xo-brand-accent: var(--sage-tan);
+	--xo-light-button-background: var(--sage-green-700);
+	--xo-light-button-text: #ffffff;
+	--xo-light-link: #4c5e17;
+	--xo-light-heading: var(--sage-green-900);
+	--xo-light-text: var(--sage-ink);
 }

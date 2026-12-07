@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-	--xo-header-stuck-background: var(--sage-cream);
+	--xo-header-stuck-background: #FFFAF5;
 	--xo-header-stuck-shadow: 0 1px 0 rgb(52 64 26 / 10%), 0 8px 20px rgb(52 64 26 / 8%);
 
 	--xo-mobile-menu-background: var(--sage-green-900);
@@ -17,7 +17,9 @@
 /* Desktop navigation: heading face, brand hover. */
 @media (min-width: 1024px) {
 	nav.xo-site-header__navigation .wp-block-navigation-item__content.wp-block-navigation-item__content {
+		text-transform: uppercase;
 		font-size: 1.05rem;
+		font-weight: 600;
 		text-decoration: none;
 		text-underline-offset: 0.35em;
 		text-decoration-thickness: 2px;
@@ -47,6 +49,23 @@
 		align-items: center;
 		gap: 0.5rem 1.25rem;
 	}
+
+	/* Spread the navigation items evenly across the space between the
+	   logo and the action buttons. */
+	.xo-header-logo-left .xo-site-header__desktop .xo-site-header__utility {
+		justify-self: stretch;
+		width: 100%;
+	}
+
+	.xo-site-header__desktop .xo-site-header__utility nav.xo-site-header__navigation {
+		flex: 1 1 auto;
+		width: auto;
+	}
+
+	.xo-site-header__desktop .xo-site-header__utility nav.xo-site-header__navigation .wp-block-navigation__container {
+		width: 100%;
+		justify-content: space-evenly;
+	}
 }
 
 .sage-header-actions {
@@ -54,6 +73,8 @@
 }
 
 .sage-header-actions .xo-button {
+	text-transform: uppercase;
+	font-weight: 500;
 	padding: 0.6rem 1.1rem;
 	font-size: 0.95rem;
 	white-space: nowrap;
